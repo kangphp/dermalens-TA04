@@ -43,3 +43,8 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Native build caches and local configuration
+/android/app/.cxx/
+/android/.gradle/
+/android/local.properties

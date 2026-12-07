@@ -51,7 +51,7 @@ class ApiService {
       try {
         return UserModel.fromJson(jsonDecode(userData));
       } catch (e) {
-        print('Error parsing user data: $e');
+        print('Error parsing user data');
         return null;
       }
     }
@@ -86,7 +86,7 @@ class ApiService {
       );
 
       // Debug: Cetak respons untuk melihat struktur data
-      print('Register response: ${response.body}');
+      print('Register response status: ${response.statusCode}');
 
       final data = jsonDecode(response.body);
 
@@ -97,7 +97,7 @@ class ApiService {
       // Registrasi berhasil, tidak perlu mengembalikan apa-apa
       // karena login akan dilakukan secara terpisah
     } catch (e) {
-      print('Register error: $e');
+      print('Register error');
       if (e is http.ClientException) {
         throw Exception('Network error. Please check your connection.');
       } else if (e is FormatException) {
@@ -122,7 +122,7 @@ class ApiService {
       );
 
       // Debug: Cetak respons untuk melihat struktur data
-      print('Signup response: ${response.body}');
+      print('Signup response status: ${response.statusCode}');
 
       final data = jsonDecode(response.body);
 
@@ -132,7 +132,7 @@ class ApiService {
 
       return data;
     } catch (e) {
-      print('Signup error: $e');
+      print('Signup error');
       if (e is http.ClientException) {
         throw Exception('Network error. Please check your connection.');
       } else if (e is FormatException) {
@@ -155,7 +155,7 @@ class ApiService {
       );
 
       // Debug: Cetak respons untuk melihat struktur data
-      print('Login response: ${response.body}');
+      print('Login response status: ${response.statusCode}');
 
       final data = jsonDecode(response.body);
 
@@ -188,7 +188,7 @@ class ApiService {
 
       return user;
     } catch (e) {
-      print('Login error: $e');
+      print('Login error');
       if (e is http.ClientException) {
         throw Exception('Network error. Please check your connection.');
       } else if (e is FormatException) {
@@ -213,7 +213,7 @@ class ApiService {
       );
 
       // Debug: Cetak respons untuk melihat struktur data
-      print('Profile response: ${response.body}');
+      print('Profile response status: ${response.statusCode}');
 
       final data = jsonDecode(response.body);
 
@@ -234,7 +234,7 @@ class ApiService {
 
       return user;
     } catch (e) {
-      print('Get profile error: $e');
+      print('Get profile error');
       if (e is http.ClientException) {
         throw Exception('Network error. Please check your connection.');
       } else if (e is FormatException) {
@@ -266,7 +266,7 @@ class ApiService {
       );
 
       // Debug: Cetak respons untuk melihat struktur data
-      print('Update profile response: ${response.body}');
+      print('Update profile response status: ${response.statusCode}');
 
       final data = jsonDecode(response.body);
 
@@ -284,7 +284,7 @@ class ApiService {
 
       return updatedUser;
     } catch (e) {
-      print('Update profile error: $e');
+      print('Update profile error');
       if (e is http.ClientException) {
         throw Exception('Network error. Please check your connection.');
       } else if (e is FormatException) {
@@ -311,7 +311,7 @@ class ApiService {
       );
 
       // Debug: Cetak respons untuk melihat struktur data
-      print('Logout response: ${response.body}');
+      print('Logout response status: ${response.statusCode}');
 
       // Hapus token dan data user dari local storage terlepas dari respons server
       await clearSession();
@@ -324,7 +324,7 @@ class ApiService {
       // Tetap hapus token dan data user meskipun terjadi error
       await clearSession();
 
-      print('Logout error: $e');
+      print('Logout error');
       if (e is http.ClientException) {
         throw Exception('Network error. Please check your connection.');
       } else if (e is FormatException) {
@@ -352,7 +352,7 @@ class ApiService {
         return user;
       } catch (e) {
         // Jika token tidak valid, hapus sesi
-        print('Auto login failed: $e');
+        print('Auto login failed');
         await clearSession();
 
         // Jika ada data user di cache, kembalikan itu untuk sementara
@@ -360,7 +360,7 @@ class ApiService {
         return cachedUser;
       }
     } catch (e) {
-      print('Auto login error: $e');
+      print('Auto login error');
       return null;
     }
   }
